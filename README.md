@@ -1,8 +1,8 @@
 # hmgapi-adbd
 
 **adbd with key checks**, a mod for [HMG-API](https://github.com/Open-HMG/HMG-API) on
-Hyundai, Kia and Genesis Gen5W head units. **Not released and not in HMG-API's
-catalogue yet**: for testing only.
+Hyundai, Kia and Genesis Gen5W head units. **In beta**: 1.0.0-beta.1 is its
+first release, a pre-release for HMG-API 2.0.0-beta.1 and newer.
 
 The head unit's own adbd lets any computer in: it never checks keys. This mod runs
 Android 4.4's own adbd (AOSP 4.4.4) in its place. A new computer gets Android's "Allow
@@ -16,7 +16,7 @@ the mod off, or any restart without it, brings the stock adbd back.
 ## Cars
 
 Gen5W head units on Telechips TCC803x with Android 4.4.2 (`mod.json` `"system"`), with
-HMG-API 1.0.0 or newer.
+HMG-API 2.0.0-beta.1 or newer.
 
 ## Building
 
@@ -47,8 +47,7 @@ $HMGAPI_SDK/bin/mkmodpkg.sh adbd <key>
 
 ## Releases
 
-None yet. When it's time, a tag `v<version>` matching `adbd/mod.json`'s `"version"`
-runs `release.yml`, which makes a **draft** release signed with the author key (the
+A tag `v<version>` matching `adbd/mod.json`'s `"version"` runs `release.yml`, which makes a **draft** release signed with the author key (the
 `release` environment's `MOD_KEY`).
 
 ## Licence

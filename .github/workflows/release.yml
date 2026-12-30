@@ -133,9 +133,8 @@ jobs:
           Z=$(echo "$out" | tail -1)   # its last line: the zip
           test "$(basename "$Z")" = "$MOD-$VERSION.zip" || { echo "wanted $MOD-$VERSION.zip, got $Z"; exit 1; }
           echo "hmgapi-adbd: $(unzip -p "$Z" files/hmgapi-adbd | md5sum | cut -c1-32)"
-          sh "$HMGAPI_SDK/bin/mknemesismod.sh" "$Z"
           mkdir -p out/assets
-          cp "$Z" out/dist/*-nemesis*.zip out/assets/
+          cp "$Z" out/assets/
           (cd out/assets && sha256sum *.zip > SHA256SUMS)
 
       - name: Draft release
@@ -156,11 +155,11 @@ jobs:
         run: |
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$MOD-$VERSION.zip"
           cmd="tools/catalog.py add $MOD-$VERSION.zip --download $url --repo https://github.com/$GITHUB_REPOSITORY"
-          case "$VERSION" in *-*)   # the catalogue lists finals only; a HMG-API pre-release can pin this one
-            cmd="$MOD $VERSION $url $(sed -n "s/  $MOD-$VERSION.zip\$//p" out/assets/SHA256SUMS)"
-            echo "A pre-release isn't for the catalogue (finals only). For a HMG-API pre-release that bundles it, the tools/release-mods.txt line:"
+          case "$VERSION" in *-*)   # a pre-release goes in catalog/prerelease/
+            cmd="$cmd --prerelease"
+            echo "Once the pre-release is published, a maintainer opens the HMG-API pull request for catalog/prerelease/ (in HMG-API, with the zip downloaded there; its tools/catalog.py needs --prerelease, Open-HMG/HMG-API#701):"
             echo "  $cmd"
-            { echo "### Pre-release"; echo; echo "Not for the catalogue (finals only). A HMG-API pre-release that bundles it pins it in tools/release-mods.txt:"; echo; echo '```'; echo "$cmd"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            { echo "### Catalogue (pre-release)"; echo; echo "After publishing, in a HMG-API whose tools/catalog.py has --prerelease (Open-HMG/HMG-API#701; zip downloaded from the release):"; echo; echo '```'; echo "$cmd"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             exit 0 ;;
           esac
           echo "adbd isn't in HMG-API's catalogue (docs/mod-repos.md: not released or listed yet); for when it is:"

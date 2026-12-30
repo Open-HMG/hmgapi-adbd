@@ -1,8 +1,8 @@
 # hmgapi-adbd
 
 **adbd with key checks**, a mod for [HMG-API](https://github.com/Open-HMG/HMG-API) on
-Hyundai, Kia and Genesis Gen5W head units. **Not released and not in HMG-API's
-catalogue yet**: for testing only.
+Hyundai, Kia and Genesis Gen5W head units. **In beta**: 1.0.0-beta.1 is its
+first release, a pre-release for HMG-API 2.0.0-beta.1 and newer.
 
 The head unit's own adbd lets any computer in: it never checks keys. This mod runs
 Android 4.4's own adbd (AOSP 4.4.4) in its place. A new computer gets Android's "Allow
@@ -13,10 +13,20 @@ It's swapped in while running: a bind mount of `files/hmgapi-adbd` over `/sbin/a
 and an adbd restart (`patches.json`), so nothing on the read-only root changes. Turning
 the mod off, or any restart without it, brings the stock adbd back.
 
+## Allow your computer right away
+
+Once the mod is on, connect your computer while the screen works and tick **Always allow
+from this computer** in the prompt. The prompt is Android's: a computer that isn't
+allowed yet can't get in when Android doesn't start, which is when HMG-API's
+[Troubleshooting](https://github.com/Open-HMG/HMG-API/wiki/Troubleshooting) needs adb
+(its "doesn't ask for keys" is the stock adbd). One allowed without the tick is asked
+again the next time it connects. Safe mode keeps this mod's adbd in place too, so it
+doesn't let a new computer in either. Not checked on a car yet.
+
 ## Cars
 
 Gen5W head units on Telechips TCC803x with Android 4.4.2 (`mod.json` `"system"`), with
-HMG-API 1.0.0 or newer.
+HMG-API 2.0.0-beta.1 or newer (`"hmgapi": ">=2.0.0"`, which 2.0.0's betas meet).
 
 ## Building
 
@@ -47,8 +57,7 @@ $HMGAPI_SDK/bin/mkmodpkg.sh adbd <key>
 
 ## Releases
 
-None yet. When it's time, a tag `v<version>` matching `adbd/mod.json`'s `"version"`
-runs `release.yml`, which makes a **draft** release signed with the author key (the
+A tag `v<version>` matching `adbd/mod.json`'s `"version"` runs `release.yml`, which makes a **draft** release signed with the author key (the
 `release` environment's `MOD_KEY`).
 
 ## Licence

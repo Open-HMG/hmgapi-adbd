@@ -13,10 +13,19 @@ It's swapped in while running: a bind mount of `files/hmgapi-adbd` over `/sbin/a
 and an adbd restart (`patches.json`), so nothing on the read-only root changes. Turning
 the mod off, or any restart without it, brings the stock adbd back.
 
+## Allow your computer right away
+
+Once the mod is on, connect your computer while the screen works and tick **Always allow
+from this computer** in the prompt. The prompt is Android's: a computer that isn't
+allowed yet can't get in when Android doesn't start, which is when HMG-API's
+[Troubleshooting](https://github.com/Open-HMG/HMG-API/wiki/Troubleshooting) needs adb
+(its "doesn't ask for keys" is the stock adbd). One allowed without the tick is asked
+again the next time it connects. Not checked on a car yet.
+
 ## Cars
 
 Gen5W head units on Telechips TCC803x with Android 4.4.2 (`mod.json` `"system"`), with
-HMG-API 2.0.0-beta.1 or newer.
+HMG-API 2.0.0-beta.1 or newer (`"hmgapi": ">=2.0.0"`, which 2.0.0's betas meet).
 
 ## Building
 

@@ -20,7 +20,8 @@ from this computer** in the prompt. The prompt is Android's: a computer that isn
 allowed yet can't get in when Android doesn't start, which is when HMG-API's
 [Troubleshooting](https://github.com/Open-HMG/HMG-API/wiki/Troubleshooting) needs adb
 (its "doesn't ask for keys" is the stock adbd). One allowed without the tick is asked
-again the next time it connects. Not checked on a car yet.
+again the next time it connects. Safe mode keeps this mod's adbd in place too, so it
+doesn't let a new computer in either. Not checked on a car yet.
 
 ## Cars
 
